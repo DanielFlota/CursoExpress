@@ -1,0 +1,663 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "API de Noticias",
+    "description": "API para gestionar noticias, categorías, estados y usuarios.",
+    "version": "1.0.0"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/auth/registro": {
+      "post": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nombres": {
+                  "example": "any"
+                },
+                "apellidos": {
+                  "example": "any"
+                },
+                "nick": {
+                  "example": "any"
+                },
+                "correo": {
+                  "example": "any"
+                },
+                "contraseña": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "correo": {
+                  "example": "any"
+                },
+                "contraseña": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/news": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/news/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "put": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/categories/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "put": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/states": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/states/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "put": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "put": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Category": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "example": 1
+        },
+        "nombre": {
+          "type": "string",
+          "example": "Deportes"
+        },
+        "descripcion": {
+          "type": "string",
+          "example": "Todo sobre el mundo deportivo"
+        },
+        "activo": {
+          "type": "boolean",
+          "example": true
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "NewCategory": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "example": "Política"
+        },
+        "descripcion": {
+          "type": "string",
+          "example": "Noticias sobre el ámbito político"
+        }
+      }
+    },
+    "State": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "example": 1
+        },
+        "nombre": {
+          "type": "string",
+          "example": "Yucatán"
+        },
+        "abreviacion": {
+          "type": "string",
+          "example": "YUC"
+        },
+        "activo": {
+          "type": "boolean",
+          "example": true
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "NewState": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "example": "Campeche"
+        },
+        "abreviacion": {
+          "type": "string",
+          "example": "CAMP"
+        }
+      }
+    },
+    "User": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "example": 1
+        },
+        "profile_id": {
+          "type": "number",
+          "example": 2
+        },
+        "nombres": {
+          "type": "string",
+          "example": "Juan"
+        },
+        "apellidos": {
+          "type": "string",
+          "example": "Pérez"
+        },
+        "nick": {
+          "type": "string",
+          "example": "juanp"
+        },
+        "correo": {
+          "type": "string",
+          "example": "juan@mail.com"
+        },
+        "contraseña": {
+          "type": "string",
+          "example": "secure_password"
+        },
+        "activo": {
+          "type": "boolean",
+          "example": true
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "NewUser": {
+      "type": "object",
+      "properties": {
+        "profile_id": {
+          "type": "number",
+          "example": 2
+        },
+        "nombres": {
+          "type": "string",
+          "example": "Ana"
+        },
+        "apellidos": {
+          "type": "string",
+          "example": "Gómez"
+        },
+        "nick": {
+          "type": "string",
+          "example": "anag"
+        },
+        "correo": {
+          "type": "string",
+          "example": "ana@mail.com"
+        },
+        "contraseña": {
+          "type": "string",
+          "example": "another_password"
+        }
+      }
+    },
+    "News": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "example": 1
+        },
+        "categoria_id": {
+          "type": "number",
+          "example": 1
+        },
+        "estado_id": {
+          "type": "number",
+          "example": 1
+        },
+        "usuario_id": {
+          "type": "number",
+          "example": 1
+        },
+        "titulo": {
+          "type": "string",
+          "example": "Título de la Noticia"
+        },
+        "fecha_publicacion": {
+          "type": "string",
+          "example": "2025-10-08"
+        },
+        "description": {
+          "type": "string",
+          "example": "Esta es la descripción de la noticia."
+        },
+        "activo": {
+          "type": "boolean",
+          "example": true
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "NewNews": {
+      "type": "object",
+      "properties": {
+        "categoria_id": {
+          "type": "number",
+          "example": 2
+        },
+        "estado_id": {
+          "type": "number",
+          "example": 2
+        },
+        "usuario_id": {
+          "type": "number",
+          "example": 1
+        },
+        "titulo": {
+          "type": "string",
+          "example": "Nueva Noticia Tecnológica"
+        },
+        "fecha_publicacion": {
+          "type": "string",
+          "example": "2025-10-09"
+        },
+        "description": {
+          "type": "string",
+          "example": "Contenido de la nueva noticia."
+        }
+      }
+    },
+    "AuthRegister": {
+      "type": "object",
+      "properties": {
+        "nombres": {
+          "type": "string",
+          "example": "Carlos"
+        },
+        "apellidos": {
+          "type": "string",
+          "example": "Ruiz"
+        },
+        "nick": {
+          "type": "string",
+          "example": "carlosr"
+        },
+        "correo": {
+          "type": "string",
+          "example": "carlos@mail.com"
+        },
+        "contraseña": {
+          "type": "string",
+          "example": "password123"
+        }
+      }
+    },
+    "AuthLogin": {
+      "type": "object",
+      "properties": {
+        "correo": {
+          "type": "string",
+          "example": "admin@mail.com"
+        },
+        "contraseña": {
+          "type": "string",
+          "example": "123"
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string",
+          "example": "Mensaje de error"
+        }
+      }
+    }
+  }
+}
