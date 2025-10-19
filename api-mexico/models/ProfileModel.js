@@ -12,8 +12,8 @@ const Profile = sequelize.define('Profile', {
         allowNull: false
     }
 }, {
-    tableName: 'profiles', // Nombre real de tu tabla en la BD
+    tableName: 'profiles',
     timestamps: false
 });
 
-module.exports = Profile;
+module.exports = { Profile };

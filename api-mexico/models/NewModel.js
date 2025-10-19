@@ -1,6 +1,7 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../db/connection');
 
+
 const New = sequelize.define('New', {
     id: {
         type: DataTypes.INTEGER,

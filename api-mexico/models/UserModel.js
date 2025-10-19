@@ -1,5 +1,6 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../db/connection');
+const bcrypt = require('bcrypt');
 
 const User = sequelize.define('User', {
     id: {
@@ -7,11 +8,11 @@ const User = sequelize.define('User', {
         primaryKey: true,
         autoIncrement: true
     },
-    profile_id: { // Clave foránea al perfil
+    perfil_id: {
         type: DataTypes.INTEGER,
         allowNull: false
     },
-    nombres: {
+    nombre: {
         type: DataTypes.STRING
     },
     apellidos: {
@@ -36,7 +37,19 @@ const User = sequelize.define('User', {
     }
 }, {
     tableName: 'users',
-    timestamps: false
+    timestamps: false,
+    hooks: {
+        beforeCreate: async (user) => {
+            const salt = await bcrypt.genSalt(10);
+            user.contraseña = await bcrypt.hash(user.contraseña, salt);
+        },
+        beforeUpdate: async (user) => {
+            if (user.changed('contraseña')) {
+                const salt = await bcrypt.genSalt(10);
+                user.contraseña = await bcrypt.hash(user.contraseña, salt);
+            }
+        }
+    }
 });
 
 module.exports = { User };

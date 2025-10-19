@@ -12,6 +12,34 @@ const app = express();
 
 const sequelize = require('./db/connection');
 
+// Importar modelos
+const { Profile } = require('./models/ProfileModel');
+const { State } = require('./models/StateModel');
+const { Category } = require('./models/CategoryModel');
+const { New } = require('./models/NewModel');
+const { User } = require('./models/UserModel');
+
+// Definir asociaciones
+// Un perfil puede tener muchos usuarios
+Profile.hasMany(User, { as: 'usuarios', foreignKey: 'perfil_id' });
+// Un usuario pertenece a un perfil
+User.belongsTo(Profile, { as: 'perfil', foreignKey: 'perfil_id' });
+
+// Una categoría puede tener muchas noticias
+Category.hasMany(New, { as: 'noticias', foreignKey: 'categoria_id' });
+// Una noticia pertenece a una categoría
+New.belongsTo(Category, { as: 'categoria', foreignKey: 'categoria_id' });
+
+// Un estado puede tener muchas noticias
+State.hasMany(New, { as: 'noticias', foreignKey: 'estado_id' });
+// Una noticia pertenece a un estado
+New.belongsTo(State, { as: 'estado', foreignKey: 'estado_id' });
+
+// Un usuario puede crear muchas noticias
+User.hasMany(New, { as: 'noticias', foreignKey: 'usuario_id' });
+// Una noticia es creada por un usuario
+New.belongsTo(User, { as: 'usuario', foreignKey: 'usuario_id' });
+
 // ✨ 2. MIDDLEWARE
 app.use(cors()); 
 // 🎯 MODIFICADO: Aumentar el límite de tamaño del cuerpo de la solicitud a 50mb
@@ -30,7 +58,12 @@ const auth_routes = require('./routes/AuthRoute');
 
 
 // Usar las rutas
-app.use('/api', profile_routes, state_routes, category_routes, new_routes, user_routes, auth_routes);
+app.use('/api', profile_routes);
+app.use('/api', state_routes);
+app.use('/api', category_routes);
+app.use('/api', new_routes);
+app.use('/api', user_routes);
+app.use('/api', auth_routes);
 
 // Función para iniciar la aplicación después de conectar la BD
 async function startServer() {
